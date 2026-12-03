@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>света фикус — маленькие сайты, игры и эксперименты</title>
-  <meta name="description" content="Домашняя страница света фикус: NOVA OS, интерактивная нарезка и другие маленькие проекты. Один HTML-файл, ноль зависимостей, 100% вайб.">
+  <title>света фикус — NODE_01 // киберпанк-хаб</title>
+  <meta name="description" content="Фанатский киберпанк-хаб света фикус: NOVA OS, маленькие сайты, эксперименты и интерактивный терминал. Один HTML-файл, ноль зависимостей.">
   <meta name="theme-color" content="#06100c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="света фикус — маленькие сайты, игры и эксперименты">
-  <meta property="og:description" content="Режу на маленькие проекты. Один HTML-файл, ноль зависимостей, 100% вайб.">
+  <meta property="og:title" content="света фикус — NODE_01 // киберпанк-хаб">
+  <meta property="og:description" content="Сигналы, код и маленькие проекты. Один HTML-файл, ноль зависимостей, 100% вайб.">
   <meta property="og:image" content="https://lvshgvdntvmmbldn67.github.io/avatar.jpg">
   <meta property="og:url" content="https://lvshgvdntvmmbldn67.github.io/">
   <link rel="canonical" href="https://lvshgvdntvmmbldn67.github.io/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2306100c'/><path d='M22 22h56v56H22z' fill='none' stroke='%2339ff88' stroke-width='5'/><text x='50' y='68' font-family='monospace' font-size='40' font-weight='bold' text-anchor='middle' fill='%2339ff88'>N</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="wd2-1.jpg">
   <style>
     :root {
       --paper: #07100c;
@@ -33,13 +34,13 @@
       --yellow: #eaff5a;
       --shadow: #000;
       --shadow-soft: rgba(0, 0, 0, 0.75);
-      --font-display: "Unbounded", "Arial Black", sans-serif;
+      --font-display: "Exo 2", "Arial Black", sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       --border: 1.5px solid var(--red);
-      --slice-bg: #050b07;
-      --slice-fg: #d8ffe4;
-      --slice-dim: #86b294;
+      --signal-bg: #050b07;
+      --signal-fg: #d8ffe4;
+      --signal-dim: #86b294;
     }
 
     html[data-theme="light"] {
@@ -59,9 +60,9 @@
       --shadow: #0a2a16;
       --shadow-soft: rgba(10, 42, 22, 0.35);
       --border: 1.5px solid var(--ink);
-      --slice-bg: #0a1a10;
-      --slice-fg: #d8ffe4;
-      --slice-dim: #8fbfa0;
+      --signal-bg: #0a1a10;
+      --signal-fg: #d8ffe4;
+      --signal-dim: #8fbfa0;
     }
 
     html[data-theme="dark"] {
@@ -81,9 +82,9 @@
       --shadow: #000;
       --shadow-soft: rgba(0, 0, 0, 0.75);
       --border: 1.5px solid var(--red);
-      --slice-bg: #050b07;
-      --slice-fg: #d8ffe4;
-      --slice-dim: #86b294;
+      --signal-bg: #050b07;
+      --signal-fg: #d8ffe4;
+      --signal-dim: #86b294;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -951,20 +952,20 @@
 
     .project--accent .project__bar { background: rgba(238, 191, 75, 0.14); }
 
-    /* ---------- slicer ---------- */
+    /* ---------- terminal ---------- */
 
-    .slicer {
+    .terminal {
       position: relative;
       overflow: hidden;
       padding: clamp(24px, 4.5vw, 44px);
       border: 2px solid var(--ink);
       border-radius: 18px;
-      background: var(--slice-bg);
-      color: var(--slice-fg);
+      background: var(--signal-bg);
+      color: var(--signal-fg);
       box-shadow: 10px 10px 0 var(--red);
     }
 
-    .slicer::before {
+    .terminal::before {
       content: "“";
       position: absolute;
       top: -46px;
@@ -977,7 +978,7 @@
       pointer-events: none;
     }
 
-    .slicer::after {
+    .terminal::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -988,9 +989,9 @@
       mask-image: linear-gradient(120deg, transparent 40%, #000 100%);
     }
 
-    .slicer > * { position: relative; z-index: 1; }
+    .terminal > * { position: relative; z-index: 1; }
 
-    .slicer__head {
+    .terminal__head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -998,22 +999,22 @@
       margin-bottom: clamp(18px, 3vw, 28px);
     }
 
-    .slicer .section__kicker { color: var(--yellow); }
+    .terminal .section__kicker { color: var(--yellow); }
 
-    .slicer__count {
+    .terminal__count {
       font-family: var(--font-mono);
       font-size: 8.5px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--slice-dim);
+      color: var(--signal-dim);
       border: 1px solid rgba(246, 238, 223, 0.28);
       border-radius: 999px;
       padding: 4px 9px;
     }
 
-    .slicer__count b { color: var(--yellow); font-size: 10px; }
+    .terminal__count b { color: var(--yellow); font-size: 10px; }
 
-    .slicer__quote {
+    .terminal__quote {
       display: block;
       max-width: 820px;
       min-height: 2.4em;
@@ -1025,15 +1026,15 @@
       text-wrap: balance;
     }
 
-    .slicer__quote.is-slicing { animation: sliceIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .terminal__quote.is-signaling { animation: signalIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-    @keyframes sliceIn {
+    @keyframes signalIn {
       0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-10px); }
       60% { opacity: 1; }
       100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
     }
 
-    .slicer__actions {
+    .terminal__actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1064,14 +1065,14 @@
       box-shadow: none;
     }
 
-    .slicer__hint {
+    .terminal__hint {
       font-family: var(--font-mono);
       font-size: 8.5px;
-      color: var(--slice-dim);
+      color: var(--signal-dim);
       letter-spacing: 0.04em;
     }
 
-    .slicer__hint kbd {
+    .terminal__hint kbd {
       padding: 1px 5px;
       border: 1px solid rgba(246, 238, 223, 0.4);
       border-bottom-width: 2px;
@@ -1081,7 +1082,7 @@
       color: #f6eedf;
     }
 
-    .slicer__history {
+    .terminal__history {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -1089,7 +1090,7 @@
       min-height: 22px;
     }
 
-    .slice-chip {
+    .signal-chip {
       max-width: 240px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1099,7 +1100,7 @@
       border-radius: 999px;
       font-family: var(--font-mono);
       font-size: 8px;
-      color: var(--slice-dim);
+      color: var(--signal-dim);
       opacity: 0;
       transform: translateY(4px);
       animation: chipIn 0.3s forwards;
@@ -1326,7 +1327,7 @@
     /* ---------- Watch Dogs 2 inspired system skin ---------- */
 
     /* global grid + scanlines */
-    html { background: var(--paper); }
+    html { background: var(--paper); overflow-x: hidden; }
 
     body {
       background:
@@ -1602,23 +1603,23 @@
     .project--accent { background: linear-gradient(135deg, rgba(37, 208, 255, 0.09), transparent 55%), var(--card); }
     .project--accent .project__bar { background: rgba(37, 208, 255, 0.08); }
 
-    /* slicer terminal */
-    .slicer {
+    /* terminal terminal */
+    .terminal {
       border-radius: 4px;
       border-color: var(--red);
       background:
         repeating-linear-gradient(0deg, rgba(219, 255, 231, 0.03) 0, rgba(219, 255, 231, 0.03) 1px, transparent 1px, transparent 4px),
-        var(--slice-bg);
+        var(--signal-bg);
       box-shadow: 10px 10px 0 rgba(57, 255, 136, 0.28), 0 0 50px rgba(37, 208, 255, 0.08);
     }
 
-    .slicer::before { content: "{"; color: var(--red); }
-    .slicer::after { background-image: linear-gradient(rgba(57, 255, 136, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 255, 136, 0.13) 1px, transparent 1px); background-size: 24px 24px; }
-    .slicer .section__kicker { color: var(--green); }
-    .slicer__count { border-color: rgba(57, 255, 136, 0.45); border-radius: 2px; }
-    .slicer__count b { color: var(--yellow); }
-    .slicer__quote { font-family: var(--font-mono); color: var(--slice-fg); text-shadow: 1px 0 rgba(37, 208, 255, 0.4); }
-    .slicer__quote::before { content: "> "; color: var(--red); }
+    .terminal::before { content: "{"; color: var(--red); }
+    .terminal::after { background-image: linear-gradient(rgba(57, 255, 136, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 255, 136, 0.13) 1px, transparent 1px); background-size: 24px 24px; }
+    .terminal .section__kicker { color: var(--green); }
+    .terminal__count { border-color: rgba(57, 255, 136, 0.45); border-radius: 2px; }
+    .terminal__count b { color: var(--yellow); }
+    .terminal__quote { font-family: var(--font-mono); color: var(--signal-fg); text-shadow: 1px 0 rgba(37, 208, 255, 0.4); }
+    .terminal__quote::before { content: "> "; color: var(--red); }
     .btn--on-dark {
       background: var(--red);
       color: var(--accent-ink);
@@ -1629,8 +1630,8 @@
     .btn--on-dark:hover { background: var(--green); border-color: var(--green); box-shadow: 6px 6px 0 var(--red); }
     .btn--on-dark-ghost { border-color: rgba(37, 208, 255, 0.55); color: var(--green); }
     .btn--on-dark-ghost:hover { border-color: var(--green); background: rgba(37, 208, 255, 0.12); color: var(--green); }
-    .slicer__hint kbd { border-color: rgba(57, 255, 136, 0.5); color: var(--red); }
-    .slice-chip { border-color: rgba(37, 208, 255, 0.4); border-radius: 2px; color: var(--green); }
+    .terminal__hint kbd { border-color: rgba(57, 255, 136, 0.5); color: var(--red); }
+    .signal-chip { border-color: rgba(37, 208, 255, 0.4); border-radius: 2px; color: var(--green); }
 
     /* lab */
     .lab__item {
@@ -1668,10 +1669,258 @@
     .footer a { border-bottom-color: var(--green); }
     .footer a:hover { color: var(--green); }
 
+    /* ---------- game-frame atmosphere ---------- */
+
+    /* Angular HUD typography instead of the old rounded display face. */
+    .hero h1,
+    .section h2,
+    .about h2 {
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 {
+      letter-spacing: -0.01em;
+    }
+
+    /* Hero: full-bleed frame from Watch Dogs 2 with a HUD-style dark wash. */
+    .hero {
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: url("wd2-1.jpg") center 38% / cover no-repeat;
+      filter: saturate(1.22) contrast(1.08) brightness(0.62);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background:
+        linear-gradient(90deg, rgba(2, 8, 5, 0.94) 0%, rgba(2, 8, 5, 0.46) 46%, rgba(2, 8, 5, 0.74) 100%),
+        linear-gradient(180deg, rgba(2, 8, 5, 0.72) 0%, rgba(2, 8, 5, 0.1) 38%, rgba(2, 8, 5, 0.94) 100%),
+        repeating-linear-gradient(0deg, rgba(219, 255, 231, 0.05) 0, rgba(219, 255, 231, 0.05) 1px, transparent 1px, transparent 4px);
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      margin-top: 15px;
+      padding: 7px 10px;
+      border-top: 1px solid rgba(57, 255, 136, 0.45);
+      border-bottom: 1px solid rgba(57, 255, 136, 0.45);
+      background: rgba(2, 8, 5, 0.58);
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .hero__strip span:last-child { color: var(--green); }
+
+    .hero__strip i {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background: #ff4d6d;
+      box-shadow: 0 0 8px #ff4d6d;
+      animation: blink 1.4s steps(1) infinite;
+    }
+
+    .hero h1 {
+      text-shadow:
+        3px 0 rgba(37, 208, 255, 0.24),
+        -3px 0 rgba(255, 72, 126, 0.16),
+        0 10px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero h1 em {
+      animation: hudGlitch 6.5s steps(1) infinite;
+    }
+
+    @keyframes hudGlitch {
+      0%, 91%, 100% { transform: none; }
+      92% { transform: translate(-2px, 1px) skewX(-3deg); }
+      93% { transform: translate(2px, -1px) skewX(2deg); }
+      94% { transform: none; }
+    }
+
+    .kicker {
+      background: rgba(3, 14, 8, 0.74);
+      box-shadow: 0 0 24px rgba(57, 255, 136, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .id-card {
+      background:
+        linear-gradient(135deg, rgba(57, 255, 136, 0.12), transparent 44%),
+        rgba(5, 17, 10, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .id-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(57, 255, 136, 0.22);
+      pointer-events: none;
+    }
+
+    .stat {
+      background: rgba(5, 17, 10, 0.76);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Every project card gets its own in-game frame, heavily washed for reading. */
+    .project {
+      background-color: var(--card);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .project:nth-child(1) {
+      background-image:
+        linear-gradient(180deg, rgba(2, 9, 5, 0.62), rgba(3, 14, 8, 0.94)),
+        url("wd2-2.jpg");
+    }
+
+    .project:nth-child(2) {
+      background-image:
+        linear-gradient(180deg, rgba(2, 9, 5, 0.64), rgba(3, 14, 8, 0.94)),
+        url("wd2-4.jpg");
+    }
+
+    .project:nth-child(3) {
+      background-image:
+        linear-gradient(180deg, rgba(2, 9, 5, 0.62), rgba(3, 14, 8, 0.94)),
+        url("wd2-3.jpg");
+    }
+
+    .project:nth-child(4) {
+      background-image:
+        linear-gradient(180deg, rgba(2, 9, 5, 0.64), rgba(3, 14, 8, 0.94)),
+        url("wd2-1.jpg");
+    }
+
+    /* Terminal: live game frame + neon HUD. */
+    .terminal {
+      background:
+        linear-gradient(90deg, rgba(2, 8, 5, 0.92) 0%, rgba(2, 8, 5, 0.54) 52%, rgba(2, 8, 5, 0.88) 100%),
+        url("wd2-3.jpg") center / cover no-repeat;
+      border-color: var(--red);
+      box-shadow:
+        10px 10px 0 rgba(57, 255, 136, 0.26),
+        0 0 70px rgba(37, 208, 255, 0.12);
+    }
+
+    .terminal::before {
+      content: "SIGNAL";
+      top: 8px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: clamp(34px, 9vw, 92px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      color: var(--green);
+      opacity: 0.08;
+    }
+
+    .terminal::after {
+      background:
+        repeating-linear-gradient(0deg, rgba(219, 255, 231, 0.06) 0, rgba(219, 255, 231, 0.06) 1px, transparent 1px, transparent 4px),
+        linear-gradient(90deg, rgba(57, 255, 136, 0.12), transparent 32%, transparent 70%, rgba(37, 208, 255, 0.13));
+      opacity: 0.9;
+      mask-image: none;
+    }
+
+    /* About: another frame, but lower contrast so the text stays calm. */
+    .about {
+      background:
+        linear-gradient(120deg, rgba(2, 9, 5, 0.96) 0%, rgba(2, 9, 5, 0.74) 62%, rgba(2, 9, 5, 0.92) 100%),
+        url("wd2-4.jpg") center / cover no-repeat;
+    }
+
+    /* Light theme keeps the same frames, just with a daylight surveillance wash. */
+    html[data-theme="light"] .hero::before {
+      filter: saturate(0.9) contrast(0.9) brightness(1.3);
+      opacity: 0.3;
+    }
+
+    html[data-theme="light"] .hero::after {
+      background:
+        linear-gradient(90deg, rgba(232, 245, 234, 0.92) 0%, rgba(232, 245, 234, 0.68) 45%, rgba(232, 245, 234, 0.92) 100%),
+        linear-gradient(180deg, rgba(232, 245, 234, 0.88) 0%, rgba(232, 245, 234, 0.55) 40%, rgba(232, 245, 234, 0.98) 100%);
+    }
+
+    html[data-theme="light"] .hero h1 {
+      text-shadow: 2px 0 rgba(0, 111, 158, 0.12), -2px 0 rgba(180, 0, 60, 0.08);
+    }
+
+    html[data-theme="light"] .kicker,
+    html[data-theme="light"] .id-card,
+    html[data-theme="light"] .stat {
+      background-color: rgba(247, 255, 248, 0.86);
+    }
+
+    html[data-theme="light"] .project:nth-child(1) {
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.88), rgba(247, 255, 248, 0.96)), url("wd2-2.jpg");
+    }
+
+    html[data-theme="light"] .project:nth-child(2) {
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.89), rgba(247, 255, 248, 0.96)), url("wd2-4.jpg");
+    }
+
+    html[data-theme="light"] .project:nth-child(3) {
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.88), rgba(247, 255, 248, 0.96)), url("wd2-3.jpg");
+    }
+
+    html[data-theme="light"] .project:nth-child(4) {
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.89), rgba(247, 255, 248, 0.96)), url("wd2-1.jpg");
+    }
+
+    html[data-theme="light"] .about {
+      background:
+        linear-gradient(120deg, rgba(247, 255, 248, 0.95) 0%, rgba(247, 255, 248, 0.82) 62%, rgba(247, 255, 248, 0.95) 100%),
+        url("wd2-4.jpg") center / cover no-repeat;
+    }
+
     /* responsive tweaks */
     @media (max-width: 720px) {
       .nav { border-bottom-color: var(--red); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55); }
-      .slicer { box-shadow: 6px 6px 0 rgba(57, 255, 136, 0.3); }
+      .terminal { box-shadow: 6px 6px 0 rgba(57, 255, 136, 0.3); }
+      .hero::before { background-position: 62% 38%; }
+      .hero__strip span:nth-child(2),
+      .hero__strip span:nth-child(3) { display: none; }
     }
 
     /* ---------- responsive ---------- */
@@ -1716,7 +1965,7 @@
       .section__head { align-items: flex-start; }
       .projects { grid-template-columns: 1fr; }
       .project { min-height: 0; }
-      .slicer { box-shadow: 6px 6px 0 var(--red); }
+      .terminal { box-shadow: 6px 6px 0 var(--red); }
     }
 
     @media (max-width: 480px) {
@@ -1728,7 +1977,7 @@
       .stat b { font-size: 20px; }
       .hero__actions { flex-direction: column; align-items: stretch; }
       .btn { width: 100%; }
-      .slicer__actions .btn { width: 100%; }
+      .terminal__actions .btn { width: 100%; }
       .project__body { padding: 16px 18px 18px; }
       .about { padding: 20px; }
       .footer__inner { flex-direction: column; align-items: flex-start; }
@@ -1761,7 +2010,7 @@
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <a href="#projects">Проекты</a>
-        <a href="#slice">Нарезка</a>
+        <a href="#terminal">Терминал</a>
         <a href="#lab">Лаборатория</a>
         <a href="#about">О себе</a>
         <a class="nav__cta" href="https://github.com/lvshgvdntvmmbldn67" target="_blank" rel="noopener">GitHub ↗</a>
@@ -1781,25 +2030,32 @@
 
   <main>
     <section class="hero wrap" id="top">
-      <span class="kicker"><i></i> NODE_01 · света фикус · вайбкодер <span class="kicker__blink">_</span></span>
+      <span class="kicker"><i></i> NODE_01 · света фикус · сигнал активен <span class="kicker__blink">_</span></span>
+
+      <div class="hero__strip" aria-hidden="true">
+        <span><i></i> REC</span>
+        <span>CITY GRID // CONNECTED</span>
+        <span>SIGNAL 87%</span>
+        <span>NODE 01</span>
+      </div>
 
       <div class="hero__grid">
         <div>
           <h1>
-            Режу на<br>
-            <em>маленькие</em><br>
-            <span class="soft">проекты.</span>
+            Собираю<br>
+            <em>сигналы</em><br>
+            <span class="soft">в проекты.</span>
           </h1>
 
           <p class="hero__lead">
-            Я <strong>света фикус</strong> — делаю маленькие сайты, игры и эксперименты,
-            которые можно открыть одной ссылкой. Всё собираю с ИИ,
-            но решения принимаю сам.
+            Я <strong>света фикус</strong> — собираю маленькие сайты, игры и эксперименты,
+            которые открываются одной ссылкой. Всё начинается с сигнала,
+            а заканчивается работающим прототипом.
           </p>
 
           <div class="hero__actions">
             <a class="btn" href="#projects">Смотреть проекты</a>
-            <a class="btn btn--ghost" href="#slice">Нарезать шутку 🔪</a>
+            <a class="btn btn--ghost" href="#terminal">Открыть терминал</a>
           </div>
         </div>
 
@@ -1814,7 +2070,7 @@
           <h2 class="id-card__name">света фикус</h2>
           <p class="id-card__handle">@lvshgvdntvmmbldn67</p>
           <p class="id-card__bio">
-            NOVA OS, маленькие сайты и эксперименты.
+            NOVA OS, веб-модули и сигналы из сети.
             Один HTML-файл, ноль зависимостей.
           </p>
           <div class="id-card__tags">
@@ -1834,15 +2090,15 @@
       <div class="stats">
         <div class="stat reveal"><b>3</b><span>LIVE MODULES</span></div>
         <div class="stat reveal"><b>0</b><span>DEPENDENCIES</span></div>
-        <div class="stat reveal"><b>100%</b><span>HAND CUT</span></div>
-        <div class="stat reveal"><b>∞</b><span>IDEAS ONLINE</span></div>
+        <div class="stat reveal"><b>1</b><span>HTML FILE</span></div>
+        <div class="stat reveal"><b>∞</b><span>SIGNALS</span></div>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>system online</span><span>one html file</span><span>zero dependencies</span><span>manual slicing</span><span>vibe protocol</span><span>open in browser</span>
-        <span>system online</span><span>one html file</span><span>zero dependencies</span><span>manual slicing</span><span>vibe protocol</span><span>open in browser</span>
+        <span>system online</span><span>signal found</span><span>one html file</span><span>zero dependencies</span><span>custom interface</span><span>open in browser</span>
+        <span>system online</span><span>signal found</span><span>one html file</span><span>zero dependencies</span><span>custom interface</span><span>open in browser</span>
       </div>
     </div>
 
@@ -1850,7 +2106,7 @@
       <div class="section__head reveal">
         <div>
           <p class="section__kicker">01 // модули</p>
-          <h2>Что уже <span>нарезано</span></h2>
+          <h2>Что уже <span>в сети</span></h2>
         </div>
         <p class="section__note">
           Всё запускается в браузере. Без установки, сборки и «подождите, оно компилируется».
@@ -1916,16 +2172,16 @@
               <span class="project__num">03</span>
               <span class="status status--live">live</span>
             </div>
-            <h3>Нарезка</h3>
+            <h3>Signal Terminal</h3>
             <p>
-              Интерактивная демонстрация прямо на этом сайте: одна кнопка,
-              случайные ломтики, история и ноль зависимостей.
+              Интерактивный терминал прямо на этом сайте: одна кнопка,
+              случайные сигналы, история и ноль зависимостей.
             </p>
             <div class="project__foot">
               <div class="project__tags">
                 <span>HTML</span><span>CSS</span><span>JS</span><span>single-file</span>
               </div>
-              <a class="project__link" href="#slice">попробовать ↗</a>
+              <a class="project__link" href="#terminal">открыть ↗</a>
             </div>
           </div>
         </article>
@@ -1933,14 +2189,14 @@
         <article class="project reveal">
           <div class="project__bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="project__url">lvshgvdntvmmbldn67.github.io/narezka-dnya</span>
+            <span class="project__url">lvshgvdntvmmbldn67.github.io/signal-of-the-day</span>
           </div>
           <div class="project__body">
             <div class="project__top">
               <span class="project__num">04</span>
               <span class="status status--soon">soon</span>
             </div>
-            <h3>Нарезка дня</h3>
+            <h3>Signal of the Day</h3>
             <p>
               Одна случайная мысль, закон или шутка на день. Открыл,
               прочитал, пошёл дальше — без ленты и бесконечного скролла.
@@ -1956,34 +2212,34 @@
       </div>
     </section>
 
-    <section class="section wrap" id="slice">
+    <section class="section wrap" id="terminal">
       <div class="section__head reveal">
         <div>
           <p class="section__kicker">02 // терминал</p>
-          <h2>Нарезка <span>прямо здесь</span></h2>
+          <h2>Терминал <span>прямо здесь</span></h2>
         </div>
         <p class="section__note">
           Маленькая демонстрация того, что я делаю: одна кнопка, ноль зависимостей, немного вайба.
         </p>
       </div>
 
-      <div class="slicer reveal">
-        <div class="slicer__head">
-          <p class="section__kicker">slice_№ <span id="sliceNo">1</span></p>
-          <span class="slicer__count"><b id="sliceCount">0</b> нарезано за сеанс</span>
+      <div class="terminal reveal">
+        <div class="terminal__head">
+          <p class="section__kicker">signal_№ <span id="signalNo">1</span></p>
+          <span class="terminal__count"><b id="signalCount">0</b> сигналов за сеанс</span>
         </div>
 
-        <blockquote class="slicer__quote" id="sliceText" aria-live="polite">
-          Нарезано — значит готово. Даже если не работает.
+        <blockquote class="terminal__quote" id="signalText" aria-live="polite">
+          СИГНАЛ ПОЙМАН // ДОБРО ПОЖАЛОВАТЬ В СЕТЬ.
         </blockquote>
 
-        <div class="slicer__actions">
-          <button class="btn btn--on-dark" id="sliceBtn" type="button">Нарезать ещё <span aria-hidden="true">🔪</span></button>
+        <div class="terminal__actions">
+          <button class="btn btn--on-dark" id="signalBtn" type="button">Поймать сигнал <span aria-hidden="true">↗</span></button>
           <button class="btn btn--on-dark-ghost" id="copyBtn" type="button">Скопировать</button>
-          <span class="slicer__hint">или нажми <kbd>N</kbd></span>
+          <span class="terminal__hint">или нажми <kbd>N</kbd></span>
         </div>
 
-        <div class="slicer__history" id="sliceHistory" aria-hidden="true"></div>
+        <div class="terminal__history" id="signalHistory" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -1991,7 +2247,7 @@
       <div class="section__head reveal">
         <div>
           <p class="section__kicker">03 // лаборатория</p>
-          <h2>Что <span>режется</span> сейчас</h2>
+          <h2>Что <span>в работе</span> сейчас</h2>
         </div>
       </div>
 
@@ -2044,17 +2300,17 @@
             <p>
               <strong>NOVA OS</strong> — экспериментальное Python-приложение.
               Проект не связан с Ubisoft, Google, Anthropic, Roblox Corporation
-              или другими компаниями. Просто учусь и режу.
+              или другими компаниями. Просто учусь и собираю.
             </p>
           </div>
 
-          <p class="about__sign">— света фикус, режу с 2026</p>
+          <p class="about__sign">— света фикус, в сети с 2026</p>
 
           <div class="about__links">
             <a href="https://github.com/lvshgvdntvmmbldn67" target="_blank" rel="noopener">GitHub</a>
             <a href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS" target="_blank" rel="noopener">NOVA OS</a>
             <a href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS/releases/tag/v5.9" target="_blank" rel="noopener">Релиз 5.9</a>
-            <a href="#slice">Нарезка</a>
+            <a href="#terminal">Терминал</a>
             <a href="https://narezanyjr.github.io/" target="_blank" rel="noopener">Вдохновение</a>
           </div>
         </div>
@@ -2069,8 +2325,10 @@
         <p><a href="https://github.com/lvshgvdntvmmbldn67/lvshgvdntvmmbldn67.github.io" target="_blank" rel="noopener">исходники хаба</a></p>
       </div>
       <p class="footer__small">
-        Фанатский дизайн в стиле Watch Dogs 2. Не связан с Ubisoft, narezy, Roblox Corporation, Google или Anthropic.
-        Код и оформление оригинальные, без ассетов игры. Вдохновение — <a href="https://narezanyjr.github.io/" target="_blank" rel="noopener">narezanyjr.github.io</a>.
+        Фанатский проект в стиле Watch Dogs 2. Не связан с Ubisoft, narezy, Roblox Corporation, Google или Anthropic.
+        Кадры <code>wd2-*.jpg</code> — официальные скриншоты игры, права принадлежат Ubisoft;
+        используются только как атмосферный фон. Код и интерфейс — оригинальные.
+        Вдохновение — <a href="https://narezanyjr.github.io/" target="_blank" rel="noopener">narezanyjr.github.io</a>.
       </p>
     </div>
   </footer>
@@ -2170,79 +2428,79 @@
         revealItems.forEach(function (item) { item.classList.add("is-visible"); });
       }
 
-      /* ---------- slicer ---------- */
-      var slices = [
-        "Нарезано — значит готово. Даже если не работает.",
+      /* ---------- signal terminal ---------- */
+      var signals = [
+        "СИГНАЛ ПОЙМАН // ДОБРО ПОЖАЛОВАТЬ В СЕТЬ.",
         "Если код запустился с первого раза — где-то точно ошибка.",
         "Один HTML-файл — это не лень, это архитектура.",
         "Сборка не нужна: я и так собираюсь с силами.",
         "Мой любимый фреймворк — Ctrl+S.",
         "Вайбкодинг: когда ошибка выглядит стильно.",
         "Зависимостей ноль. Ответственности тоже.",
-        "Не баг, а нарезанная фича.",
-        "Сначала режу, потом думаю. Иногда наоборот.",
+        "Не баг, а скрытая функция.",
+        "Сначала запускаю, потом читаю логи. Иногда наоборот.",
         "Идеальный коммит — это один файл и много уверенности.",
         "Если сайт открылся — считай, релиз.",
         "Мой CI/CD — это кнопка «обновить страницу».",
         "Лучший код — тот, который не придётся объяснять.",
-        "Я не оптимизирую. Я нарезаю.",
+        "Я не оптимизирую. Я жду, пока само заработает.",
         "Тёмная тема — это не дизайн, это настроение.",
-        "Пиксель-перфект? Нет, пиксель-нарезано.",
+        "Пиксель-перфект? Нет, вайб-перфект.",
         "Пока другие пишут тесты, я пишу шутки.",
         "Кнопка работает. Остальное — детали.",
         "Мой бэкенд — это localStorage и оптимизм.",
-        "Каждый баг — это просто недонарезанный функционал."
+        "Каждый баг — это просто скрытый сигнал."
       ];
 
-      var sliceText = document.getElementById("sliceText");
-      var sliceBtn = document.getElementById("sliceBtn");
+      var signalText = document.getElementById("signalText");
+      var signalBtn = document.getElementById("signalBtn");
       var copyBtn = document.getElementById("copyBtn");
-      var sliceNo = document.getElementById("sliceNo");
-      var sliceCount = document.getElementById("sliceCount");
-      var sliceHistory = document.getElementById("sliceHistory");
+      var signalNo = document.getElementById("signalNo");
+      var signalCount = document.getElementById("signalCount");
+      var signalHistory = document.getElementById("signalHistory");
 
       var lastIndex = 0;
       var counter = 0;
       var historyItems = [];
       var copyTimer = null;
-      var currentText = sliceText ? sliceText.textContent.trim() : "";
+      var currentText = signalText ? signalText.textContent.trim() : "";
 
       function renderHistory() {
-        if (!sliceHistory) return;
-        sliceHistory.innerHTML = "";
+        if (!signalHistory) return;
+        signalHistory.innerHTML = "";
         historyItems.slice(0, 3).forEach(function (text) {
           var chip = document.createElement("span");
-          chip.className = "slice-chip";
+          chip.className = "signal-chip";
           chip.textContent = text.length > 46 ? text.slice(0, 46) + "…" : text;
-          sliceHistory.appendChild(chip);
+          signalHistory.appendChild(chip);
         });
       }
 
-      function sliceNext() {
-        if (!sliceText || slices.length < 2) return;
+      function signalNext() {
+        if (!signalText || signals.length < 2) return;
 
         var next = lastIndex;
         while (next === lastIndex) {
-          next = Math.floor(Math.random() * slices.length);
+          next = Math.floor(Math.random() * signals.length);
         }
         lastIndex = next;
 
-        currentText = slices[next];
-        sliceText.textContent = currentText;
-        sliceText.classList.remove("is-slicing");
-        void sliceText.offsetWidth;
-        sliceText.classList.add("is-slicing");
+        currentText = signals[next];
+        signalText.textContent = currentText;
+        signalText.classList.remove("is-signaling");
+        void signalText.offsetWidth;
+        signalText.classList.add("is-signaling");
 
         counter += 1;
-        if (sliceCount) sliceCount.textContent = String(counter);
-        if (sliceNo) sliceNo.textContent = String((next % slices.length) + 1);
+        if (signalCount) signalCount.textContent = String(counter);
+        if (signalNo) signalNo.textContent = String((next % signals.length) + 1);
 
         historyItems.unshift(currentText);
         renderHistory();
       }
 
-      if (sliceBtn) {
-        sliceBtn.addEventListener("click", sliceNext);
+      if (signalBtn) {
+        signalBtn.addEventListener("click", signalNext);
       }
 
       if (copyBtn) {
@@ -2275,7 +2533,7 @@
         var tag = (event.target && event.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select") return;
         if (event.key === "n" || event.key === "N" || event.key === "т" || event.key === "Т") {
-          sliceNext();
+          signalNext();
         }
       });
 
