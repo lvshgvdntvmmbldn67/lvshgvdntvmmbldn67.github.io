@@ -5,4 +5,6 @@
 - Сайт: https://lvshgvdntvmmbldn67.github.io/
 - NOVA OS: https://github.com/lvshgvdntvmmbldn67/NOVA-OS
 
-Один HTML-файл, ноль зависимостей, тёмная/светлая тема. Дизайн вдохновлён [narezanyjr.github.io](https://narezanyjr.github.io/).
+Один HTML-файл, ноль зависимостей, тёмная/светлая тема. Визуальный стиль вдохновлён киберпанк-интерфейсами Watch Dogs 2, но использует только оригинальные код и оформление — без логотипов и ассетов игры. Дизайн также вдохновлён [narezanyjr.github.io](https://narezanyjr.github.io/).
+
+Аватар: `avatar.jpg`.
