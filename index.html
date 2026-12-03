@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>света фикус — NODE_01 // киберпанк-хаб</title>
-  <meta name="description" content="Фанатский киберпанк-хаб света фикус: NOVA OS, маленькие сайты, эксперименты и интерактивный терминал. Один HTML-файл, ноль зависимостей.">
+  <title>света фикус — личный узел сети</title>
+  <meta name="description" content="Личный сайт света фикус: проекты NOVA OS, заметки и интерактивный приёмник сигналов. Страница собирается в одном файле.">
   <meta name="theme-color" content="#06100c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="света фикус — NODE_01 // киберпанк-хаб">
-  <meta property="og:description" content="Сигналы, код и маленькие проекты. Один HTML-файл, ноль зависимостей, 100% вайб.">
+  <meta property="og:title" content="света фикус — личный узел сети">
+  <meta property="og:description" content="Эксперименты, сборки и сигналы из сети: NOVA OS и веб-модули.">
   <meta property="og:image" content="https://lvshgvdntvmmbldn67.github.io/avatar.jpg">
   <meta property="og:url" content="https://lvshgvdntvmmbldn67.github.io/">
   <link rel="canonical" href="https://lvshgvdntvmmbldn67.github.io/">
@@ -2026,15 +2026,15 @@
   <header class="top">
     <div class="wrap top__inner">
       <a class="logo" href="./">
-        <span class="logo__icon" aria-hidden="true">N</span>
-        <span class="logo__text">света фикус<br><span>NODE // ONLINE</span></span>
+        <span class="logo__icon" aria-hidden="true">SF</span>
+        <span class="logo__text">света фикус<br><span>личный узел</span></span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Основная навигация">
-        <a href="#projects">Проекты</a>
-        <a href="#terminal">Терминал</a>
-        <a href="#lab">Лаборатория</a>
-        <a href="#about">О себе</a>
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#work">Работы</a>
+        <a href="#receiver">Приёмник</a>
+        <a href="#notes">Заметки</a>
+        <a href="#profile">Профиль</a>
         <a class="nav__cta" href="https://github.com/lvshgvdntvmmbldn67" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
 
@@ -2047,7 +2047,7 @@
           <svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -2056,40 +2056,40 @@
 
   <main>
     <section class="hero wrap" id="top">
-      <span class="kicker"><i></i> NODE_01 · света фикус · сигнал активен <span class="kicker__blink">_</span></span>
+      <span class="kicker"><i></i> светодиодный узел света фикус <span class="kicker__blink">_</span></span>
 
       <div class="hero__strip" aria-hidden="true">
-        <span><i></i> REC</span>
-        <span>CITY GRID // CONNECTED</span>
-        <span>SIGNAL 87%</span>
-        <span>NODE 01</span>
-        <span id="audioStatus">AUDIO OFF</span>
+        <span><i></i> НА СВЯЗИ</span>
+        <span>СЕТЬ: открыта</span>
+        <span>СИГНАЛ: 91%</span>
+        <span>УЗЕЛ 01</span>
+        <span id="audioStatus">ЗВУК ВЫКЛ</span>
       </div>
 
       <div class="hero__grid">
         <div>
           <h1>
-            Собираю<br>
-            <em>сигналы</em><br>
-            <span class="soft">в проекты.</span>
+            Делюсь<br>
+            <em>находками</em><br>
+            <span class="soft">в сети.</span>
           </h1>
 
           <p class="hero__lead">
-            Я <strong>света фикус</strong> — собираю маленькие сайты, игры и эксперименты,
-            которые открываются одной ссылкой. Всё начинается с сигнала,
-            а заканчивается работающим прототипом.
+            Привет, я <strong>света фикус</strong>. Здесь лежат мои эксперименты: сборки NOVA OS,
+            маленькие веб-страницы и штуки, которые удобно открыть одной ссылкой.
+            Без сложной сборки, всё просто.
           </p>
 
           <div class="hero__actions">
-            <a class="btn" href="#projects">Смотреть проекты</a>
-            <a class="btn btn--ghost" href="#terminal">Открыть терминал</a>
+            <a class="btn" href="#work">Смотреть работы</a>
+            <a class="btn btn--ghost" href="#receiver">Открыть приёмник</a>
           </div>
         </div>
 
         <aside class="id-card" aria-label="Карточка профиля">
           <div class="id-card__top">
-            <span>ID · NODE-01</span>
-            <b>online</b>
+            <span>УЗЕЛ · SF-01</span>
+            <b>в сети</b>
           </div>
           <div class="id-card__avatar">
             <img src="avatar.jpg" alt="Аватар света фикус" width="92" height="92" draggable="false">
@@ -2097,46 +2097,46 @@
           <h2 class="id-card__name">света фикус</h2>
           <p class="id-card__handle">@lvshgvdntvmmbldn67</p>
           <p class="id-card__bio">
-            NOVA OS, веб-модули и сигналы из сети.
-            Один HTML-файл, ноль зависимостей.
+            NOVA OS, небольшие интерфейсы и заметки из экспериментов.
+            Всё собрано в одном файле.
           </p>
           <div class="id-card__tags">
             <span class="tag tag--red">HTML</span>
             <span class="tag tag--green">JS</span>
             <span class="tag tag--yellow">CSS</span>
-            <span class="tag tag--violet">vibe</span>
+            <span class="tag tag--violet">учёба</span>
           </div>
           <div class="id-card__barcode" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
-          <span class="stamp stamp--file" aria-hidden="true">ONE FILE</span>
-          <span class="stamp stamp--vibe" aria-hidden="true">100% VIBE</span>
+          <span class="stamp stamp--file" aria-hidden="true">ОДИН ФАЙЛ</span>
+          <span class="stamp stamp--vibe" aria-hidden="true">СВОЙ СТИЛЬ</span>
         </aside>
       </div>
 
       <div class="stats">
-        <div class="stat reveal"><b>3</b><span>LIVE MODULES</span></div>
-        <div class="stat reveal"><b>0</b><span>DEPENDENCIES</span></div>
-        <div class="stat reveal"><b>1</b><span>HTML FILE</span></div>
-        <div class="stat reveal"><b>∞</b><span>SIGNALS</span></div>
+        <div class="stat reveal"><b>4</b><span>ПУНКТА В СЕТИ</span></div>
+        <div class="stat reveal"><b>0</b><span>ЗАВИСИМОСТЕЙ</span></div>
+        <div class="stat reveal"><b>1</b><span>HTML-ФАЙЛ</span></div>
+        <div class="stat reveal"><b>∞</b><span>ИДЕЙ</span></div>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>system online</span><span>signal found</span><span>one html file</span><span>zero dependencies</span><span>custom interface</span><span>open in browser</span>
-        <span>system online</span><span>signal found</span><span>one html file</span><span>zero dependencies</span><span>custom interface</span><span>open in browser</span>
+        <span>сайт открыт</span><span>один файл</span><span>без зависимостей</span><span>свой дизайн</span><span>в браузере</span><span>сигнал принят</span>
+        <span>сайт открыт</span><span>один файл</span><span>без зависимостей</span><span>свой дизайн</span><span>в браузере</span><span>сигнал принят</span>
       </div>
     </div>
 
-    <section class="section wrap" id="projects">
+    <section class="section wrap" id="work">
       <div class="section__head reveal">
         <div>
-          <p class="section__kicker">01 // модули</p>
-          <h2>Что уже <span>в сети</span></h2>
+          <p class="section__kicker">РАЗДЕЛ 01</p>
+          <h2>Что уже <span>лежит в сети</span></h2>
         </div>
         <p class="section__note">
-          Всё запускается в браузере. Без установки, сборки и «подождите, оно компилируется».
+          Всё открывается сразу. Никакой установки и долгих сборок.
         </p>
       </div>
 
@@ -2148,17 +2148,17 @@
           </div>
           <div class="project__body">
             <div class="project__top">
-              <span class="project__num">01</span>
-              <span class="status status--live">live</span>
+              <span class="project__num">A</span>
+              <span class="status status--live">доступно</span>
             </div>
             <h3>NOVA OS 5.9</h3>
             <p>
-              Фиксированная сборка экспериментальной «ОС» на Python:
-              голосовой помощник, браузер, звук и настройки Windows в одном окне.
+              Текущая сборка экспериментальной оболочки на Python:
+              голосовой помощник, встроенный браузер и настройки в одном окне.
             </p>
             <div class="project__foot">
               <div class="project__tags">
-                <span>Python</span><span>desktop</span><span>voice AI</span>
+                <span>Python</span><span>настольное</span><span>голос</span>
               </div>
               <a class="project__link" href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS/releases/download/v5.9/NOVA_OS_5_9_Fixed_Final.zip" target="_blank" rel="noopener">скачать ↗</a>
             </div>
@@ -2172,17 +2172,17 @@
           </div>
           <div class="project__body">
             <div class="project__top">
-              <span class="project__num">02</span>
-              <span class="status status--live">live</span>
+              <span class="project__num">B</span>
+              <span class="status status--live">доступно</span>
             </div>
             <h3>NOVA OS 5.4</h3>
             <p>
-              Предыдущая сборка с Google-браузером и нейроголосами.
-              Тот же вайб, меньше фиксов — зато история.
+              Более ранняя версия с отдельным браузером и синтезом речи.
+              Оставил как архивный шаг в разработке.
             </p>
             <div class="project__foot">
               <div class="project__tags">
-                <span>Python</span><span>desktop</span><span>TTS</span>
+                <span>Python</span><span>настольное</span><span>озвучка</span>
               </div>
               <a class="project__link" href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS/releases/download/v5.4/NOVA_OS_5_4_Google_Browser_and_Neural_Voices.zip" target="_blank" rel="noopener">скачать ↗</a>
             </div>
@@ -2196,19 +2196,19 @@
           </div>
           <div class="project__body">
             <div class="project__top">
-              <span class="project__num">03</span>
-              <span class="status status--live">live</span>
+              <span class="project__num">C</span>
+              <span class="status status--live">доступно</span>
             </div>
-            <h3>Signal Terminal</h3>
+            <h3>Приёмник сигналов</h3>
             <p>
-              Интерактивный терминал прямо на этом сайте: одна кнопка,
-              случайные сигналы, история и ноль зависимостей.
+              Маленький модуль на этой странице: нажимаешь кнопку и получаешь
+              случайную фразу. История и копирование встроены.
             </p>
             <div class="project__foot">
               <div class="project__tags">
-                <span>HTML</span><span>CSS</span><span>JS</span><span>single-file</span>
+                <span>HTML</span><span>CSS</span><span>JS</span><span>один файл</span>
               </div>
-              <a class="project__link" href="#terminal">открыть ↗</a>
+              <a class="project__link" href="#receiver">перейти ↗</a>
             </div>
           </div>
         </article>
@@ -2216,52 +2216,52 @@
         <article class="project reveal">
           <div class="project__bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="project__url">lvshgvdntvmmbldn67.github.io/signal-of-the-day</span>
+            <span class="project__url">lvshgvdntvmmbldn67.github.io</span>
           </div>
           <div class="project__body">
             <div class="project__top">
-              <span class="project__num">04</span>
-              <span class="status status--soon">soon</span>
+              <span class="project__num">D</span>
+              <span class="status status--soon">в планах</span>
             </div>
-            <h3>Signal of the Day</h3>
+            <h3>Фраза дня</h3>
             <p>
-              Одна случайная мысль, закон или шутка на день. Открыл,
-              прочитал, пошёл дальше — без ленты и бесконечного скролла.
+              Одна короткая мысль на день: открыл, прочитал, закрыл.
+              Без ленты, без лишнего.
             </p>
             <div class="project__foot">
               <div class="project__tags">
-                <span>daily</span><span>random</span>
+                <span>ежедневно</span><span>минимум</span>
               </div>
-              <span class="project__link project__link--soon">в лаборатории</span>
+              <span class="project__link project__link--soon">позже</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section wrap" id="terminal">
+    <section class="section wrap" id="receiver">
       <div class="section__head reveal">
         <div>
-          <p class="section__kicker">02 // терминал</p>
-          <h2>Терминал <span>прямо здесь</span></h2>
+          <p class="section__kicker">РАЗДЕЛ 02</p>
+          <h2>Приёмник <span>сигналов</span></h2>
         </div>
         <p class="section__note">
-          Маленькая демонстрация того, что я делаю: одна кнопка, ноль зависимостей, немного вайба.
+          Маленькая игрушка на этой странице: одна кнопка, случайные фразы, всё без сторонних библиотек.
         </p>
       </div>
 
       <div class="terminal reveal">
         <div class="terminal__head">
-          <p class="section__kicker">signal_№ <span id="signalNo">1</span></p>
-          <span class="terminal__count"><b id="signalCount">0</b> сигналов за сеанс</span>
+          <p class="section__kicker">запись № <span id="signalNo">1</span></p>
+          <span class="terminal__count"><b id="signalCount">0</b> за сеанс</span>
         </div>
 
         <blockquote class="terminal__quote" id="signalText" aria-live="polite">
-          СИГНАЛ ПОЙМАН // ДОБРО ПОЖАЛОВАТЬ В СЕТЬ.
+          СИГНАЛ ПРИНЯТ // ДОБРО ПОЖАЛОВАТЬ.
         </blockquote>
 
         <div class="terminal__actions">
-          <button class="btn btn--on-dark" id="signalBtn" type="button">Поймать сигнал <span aria-hidden="true">↗</span></button>
+          <button class="btn btn--on-dark" id="signalBtn" type="button">Найти сигнал <span aria-hidden="true">↗</span></button>
           <button class="btn btn--on-dark-ghost" id="copyBtn" type="button">Скопировать</button>
           <span class="terminal__hint">или нажми <kbd>N</kbd></span>
         </div>
@@ -2270,11 +2270,11 @@
       </div>
     </section>
 
-    <section class="section wrap" id="lab">
+    <section class="section wrap" id="notes">
       <div class="section__head reveal">
         <div>
-          <p class="section__kicker">03 // лаборатория</p>
-          <h2>Что <span>в работе</span> сейчас</h2>
+          <p class="section__kicker">РАЗДЕЛ 03</p>
+          <h2>Что <span>делаю</span> сейчас</h2>
         </div>
       </div>
 
@@ -2282,25 +2282,25 @@
         <div class="lab__list">
           <div class="lab__item reveal">
             <span class="lab__icon" aria-hidden="true">📱</span>
-            <div class="lab__body"><b>NOVA OS Mobile</b><small>перенос экспериментальной ОС на телефон</small></div>
+            <div class="lab__body"><b>NOVA OS Mobile</b><small>адаптация идей под телефон</small></div>
             <span class="lab__pct">25%</span>
             <div class="lab__bar" aria-hidden="true"><i style="--p: 25%"></i></div>
           </div>
           <div class="lab__item reveal">
             <span class="lab__icon" aria-hidden="true">🌐</span>
-            <div class="lab__body"><b>Веб-демо NOVA</b><small>браузерная версия без установки</small></div>
+            <div class="lab__body"><b>Веб-демо NOVA</b><small>запускать прямо в браузере</small></div>
             <span class="lab__pct">15%</span>
             <div class="lab__bar" aria-hidden="true"><i style="--p: 15%"></i></div>
           </div>
           <div class="lab__item reveal">
-            <span class="lab__icon" aria-hidden="true">🎨</span>
-            <div class="lab__body"><b>Генератор стикеров</b><small>фразы для телеграм-паков</small></div>
+            <span class="lab__icon" aria-hidden="true">✍️</span>
+            <div class="lab__body"><b>Набор коротких страниц</b><small>шаблоны и заметки для проектов</small></div>
             <span class="lab__pct">10%</span>
             <div class="lab__bar" aria-hidden="true"><i style="--p: 10%"></i></div>
           </div>
         </div>
 
-        <a class="lab__friend reveal" href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS" target="_blank" rel="noopener">посмотреть исходники на GitHub!</a>
+        <a class="lab__friend reveal" href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS" target="_blank" rel="noopener">исходники NOVA OS на GitHub ↗</a>
       </div>
     </section>
 
@@ -2337,8 +2337,7 @@
             <a href="https://github.com/lvshgvdntvmmbldn67" target="_blank" rel="noopener">GitHub</a>
             <a href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS" target="_blank" rel="noopener">NOVA OS</a>
             <a href="https://github.com/lvshgvdntvmmbldn67/NOVA-OS/releases/tag/v5.9" target="_blank" rel="noopener">Релиз 5.9</a>
-            <a href="#terminal">Терминал</a>
-            <a href="https://narezanyjr.github.io/" target="_blank" rel="noopener">Вдохновение</a>
+            <a href="#receiver">Приёмник</a>
           </div>
         </div>
       </div>
@@ -2809,7 +2808,7 @@
 
       /* ---------- mobile menu ---------- */
       var menuBtn = document.getElementById("menuBtn");
-      var nav = document.getElementById("nav");
+      var nav = document.getElementById("siteNav");
 
       if (menuBtn && nav) {
         menuBtn.addEventListener("click", function () {
