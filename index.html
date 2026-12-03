@@ -2070,7 +2070,7 @@
         <span><i></i> НА СВЯЗИ</span>
         <span>СЕТЬ: открыта</span>
         <span>СИГНАЛ: 91%</span>
-        <span>УЗЕЛ 01</span>
+        <span class="hero__theme-label" id="themeLabel">ТЁМНЫЙ РЕЖИМ</span>
         <span id="audioStatus">ЗВУК ВЫКЛ</span>
       </div>
 
@@ -2334,8 +2334,7 @@
             </p>
             <p>
               <strong>NOVA OS</strong> — экспериментальное Python-приложение.
-              Проект не связан с Ubisoft, Google, Anthropic, Roblox Corporation
-              или другими компаниями. Просто учусь и собираю.
+              Не является официальным продуктом Ubisoft или Google. Просто учусь и собираю.
             </p>
           </div>
 
@@ -2377,9 +2376,10 @@
 
       /* ---------- theme ---------- */
       var themeBtn = document.getElementById("themeBtn");
+      var themeLabel = document.getElementById("themeLabel");
       var storedTheme = null;
 
-      try { storedTheme = localStorage.getItem("sf-wd2-theme"); } catch (e) { storedTheme = null; }
+      try { storedTheme = localStorage.getItem("sf-node-theme"); } catch (e) { storedTheme = null; }
 
       root.dataset.theme = storedTheme || "dark";
 
@@ -2387,6 +2387,7 @@
         var isDark = root.dataset.theme === "dark";
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", isDark ? "#06100c" : "#e8f5ea");
+        if (themeLabel) themeLabel.textContent = isDark ? "ТЁМНЫЙ РЕЖИМ" : "СВЕТЛЫЙ РЕЖИМ";
         if (!themeBtn) return;
         themeBtn.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
         themeBtn.setAttribute("title", isDark ? "Светлая тема" : "Тёмная тема");
@@ -2397,8 +2398,9 @@
         themeBtn.addEventListener("click", function () {
           var next = root.dataset.theme === "dark" ? "light" : "dark";
           root.dataset.theme = next;
-          try { localStorage.setItem("sf-wd2-theme", next); } catch (e) {}
+          try { localStorage.setItem("sf-node-theme", next); } catch (e) {}
           syncThemeLabel();
+          if (typeof restartMusicForTheme === "function") restartMusicForTheme();
           playTheme();
         });
       }
@@ -2415,6 +2417,7 @@
       var bgMusic = null;
       var bgMusicFade = null;
       var musicDelay = null;
+      var bgMusicSrc = "";
 
       function setSoundUi() {
         root.dataset.sound = soundOn ? "on" : "off";
@@ -2644,11 +2647,32 @@
         activeSamples = [];
       }
 
+      function musicSrc() {
+        return root.dataset.theme === "light"
+          ? "sounds/wd1-main-menu.mp3"
+          : "sounds/main-menu.mp3";
+      }
+
+      function restartMusicForTheme() {
+        if (!soundOn) return;
+        stopMusic();
+        window.setTimeout(function () {
+          startMusic(0);
+        }, 520);
+      }
+
       function startMusic(delay) {
         if (!soundOn) return;
-        if (!bgMusic) {
+        var nextSrc = musicSrc();
+        if (!bgMusic || bgMusicSrc !== nextSrc) {
           try {
-            bgMusic = new Audio("sounds/main-menu.mp3");
+            if (bgMusic) {
+              bgMusic.pause();
+              bgMusic.removeAttribute("src");
+              bgMusic.load();
+            }
+            bgMusic = new Audio(nextSrc);
+            bgMusicSrc = nextSrc;
           } catch (e) {
             bgMusic = null;
             return;
@@ -2763,16 +2787,37 @@
         playTone({ freq: 660, dur: 0.1, type: "square", gain: 0.01, filter: 1600, delay: 0.31 });
       }
 
+      function soundPack() {
+        if (root.dataset.theme === "light") {
+          return {
+            boot: "sounds/wd1-boot.mp3",
+            signal: "sounds/wd1-signal.mp3",
+            warning: "sounds/wd1-warning.mp3"
+          };
+        }
+        return {
+          boot: "sounds/dedsec-announcement.mp3",
+          signal: "sounds/mission-start.mp3",
+          warning: "sounds/warning.mp3"
+        };
+      }
+
       function playBoot() {
-        playSample("sounds/dedsec-announcement.mp3", 3.4, 0.62, playSynthBoot);
+        var pack = soundPack();
+        if (pack.boot.indexOf("wd1-") === 0) return;
+        playSample(pack.boot, 3.4, 0.62, playSynthBoot);
       }
 
       function playSignal() {
-        playSample("sounds/mission-start.mp3", 4.6, 0.6, playSynthSignal);
+        var pack = soundPack();
+        if (pack.signal.indexOf("wd1-") === 0) return;
+        playSample(pack.signal, 4.6, 0.6, playSynthSignal);
       }
 
       function playWarning() {
-        playSample("sounds/warning.mp3", 2.4, 0.5, playTheme);
+        var pack = soundPack();
+        if (pack.warning.indexOf("wd1-") === 0) return;
+        playSample(pack.warning, 2.4, 0.5, playTheme);
       }
 
       setSoundUi();
