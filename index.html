@@ -1726,12 +1726,6 @@
       pointer-events: none;
     }
 
-    html[data-theme="light"] .hero::before {
-      background-image: url("wd1/scr7.webp");
-      filter: saturate(0.72) contrast(1.05) brightness(1.28);
-      opacity: 0.58;
-    }
-
     .hero::after {
       content: "";
       position: absolute;
@@ -1902,14 +1896,14 @@
     /* Light theme keeps the same frames, just with a daylight surveillance wash. */
     html[data-theme="light"] .hero::before {
       background-image: url("wd1/scr7.webp");
-      filter: saturate(0.72) contrast(1.05) brightness(1.28);
-      opacity: 0.58;
+      filter: saturate(0.96) contrast(1.1) brightness(1.04);
+      opacity: 0.94;
     }
 
     html[data-theme="light"] .hero::after {
       background:
-        linear-gradient(90deg, rgba(232, 245, 234, 0.92) 0%, rgba(232, 245, 234, 0.68) 45%, rgba(232, 245, 234, 0.92) 100%),
-        linear-gradient(180deg, rgba(232, 245, 234, 0.88) 0%, rgba(232, 245, 234, 0.55) 40%, rgba(232, 245, 234, 0.98) 100%);
+        linear-gradient(90deg, rgba(232, 245, 234, 0.72) 0%, rgba(232, 245, 234, 0.22) 46%, rgba(232, 245, 234, 0.68) 100%),
+        linear-gradient(180deg, rgba(232, 245, 234, 0.58) 0%, rgba(232, 245, 234, 0.16) 40%, rgba(232, 245, 234, 0.8) 100%);
     }
 
     html[data-theme="light"] .hero h1 {
@@ -1923,30 +1917,30 @@
     }
 
     html[data-theme="light"] .project:nth-child(1) {
-      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.88), rgba(247, 255, 248, 0.96)), url("wd1/scr3.webp");
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.68), rgba(247, 255, 248, 0.88)), url("wd1/scr3.webp");
     }
 
     html[data-theme="light"] .project:nth-child(2) {
-      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.89), rgba(247, 255, 248, 0.96)), url("wd1/scr4.webp");
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.69), rgba(247, 255, 248, 0.88)), url("wd1/scr4.webp");
     }
 
     html[data-theme="light"] .project:nth-child(3) {
-      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.88), rgba(247, 255, 248, 0.96)), url("wd1/scr5.webp");
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.68), rgba(247, 255, 248, 0.88)), url("wd1/scr5.webp");
     }
 
     html[data-theme="light"] .project:nth-child(4) {
-      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.89), rgba(247, 255, 248, 0.96)), url("wd1/scr8.webp");
+      background-image: linear-gradient(180deg, rgba(247, 255, 248, 0.69), rgba(247, 255, 248, 0.88)), url("wd1/scr8.webp");
     }
 
     html[data-theme="light"] .about {
       background:
-        linear-gradient(120deg, rgba(247, 255, 248, 0.95) 0%, rgba(247, 255, 248, 0.82) 62%, rgba(247, 255, 248, 0.95) 100%),
+        linear-gradient(120deg, rgba(247, 255, 248, 0.86) 0%, rgba(247, 255, 248, 0.56) 62%, rgba(247, 255, 248, 0.86) 100%),
         url("wd1/scr10.webp") center / cover no-repeat;
     }
 
     html[data-theme="light"] .terminal {
       background:
-        linear-gradient(90deg, rgba(247, 255, 248, 0.93) 0%, rgba(247, 255, 248, 0.78) 52%, rgba(247, 255, 248, 0.94) 100%),
+        linear-gradient(90deg, rgba(247, 255, 248, 0.86) 0%, rgba(247, 255, 248, 0.58) 52%, rgba(247, 255, 248, 0.88) 100%),
         url("wd1/scr9.webp") center / cover no-repeat;
       border-color: var(--ink);
       color: var(--ink);
@@ -2846,6 +2840,14 @@
         playSample("sounds/warning.mp3", 2.4, 0.5, playTheme);
       }
 
+      function playLink() {
+        if (root.dataset.theme === "light") {
+          playSample("sounds/wd1-death.mp3", 4.3, 0.58, playTheme);
+          return;
+        }
+        playWarning();
+      }
+
       function playThemeTransition(nextTheme) {
         stopSamples();
         if (nextTheme === "light") {
@@ -2890,7 +2892,7 @@
         if (!control) return;
         if (control.id === "soundBtn" || control.id === "signalBtn" || control.id === "copyBtn" || control.id === "themeBtn") return;
         if (control.tagName === "A") {
-          playWarning();
+          playLink();
           return;
         }
         playClick();
