@@ -2085,13 +2085,15 @@
       var themeBtn = document.getElementById("themeBtn");
       var storedTheme = null;
 
-      try { storedTheme = localStorage.getItem("njr-theme"); } catch (e) { storedTheme = null; }
+      try { storedTheme = localStorage.getItem("sf-wd2-theme"); } catch (e) { storedTheme = null; }
 
       root.dataset.theme = storedTheme || "dark";
 
       function syncThemeLabel() {
-        if (!themeBtn) return;
         var isDark = root.dataset.theme === "dark";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? "#06100c" : "#e8f5ea");
+        if (!themeBtn) return;
         themeBtn.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
         themeBtn.setAttribute("title", isDark ? "Светлая тема" : "Тёмная тема");
       }
@@ -2101,7 +2103,7 @@
         themeBtn.addEventListener("click", function () {
           var next = root.dataset.theme === "dark" ? "light" : "dark";
           root.dataset.theme = next;
-          try { localStorage.setItem("njr-theme", next); } catch (e) {}
+          try { localStorage.setItem("sf-wd2-theme", next); } catch (e) {}
           syncThemeLabel();
         });
       }
