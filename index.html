@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="wd2-1.jpg?v=2">
+  <link rel="preload" as="image" href="wd2-2.jpg?v=2">
   <style>
     :root {
       --paper: #07100c;
@@ -1725,6 +1726,12 @@
       pointer-events: none;
     }
 
+    html[data-theme="light"] .hero::before {
+      background-image: url("wd2-2.jpg?v=2");
+      filter: saturate(0.85) contrast(1.1) brightness(1.25);
+      opacity: 0.55;
+    }
+
     .hero::after {
       content: "";
       position: absolute;
@@ -2351,8 +2358,8 @@
         <p><a href="https://github.com/lvshgvdntvmmbldn67/lvshgvdntvmmbldn67.github.io" target="_blank" rel="noopener">исходники хаба</a></p>
       </div>
       <p class="footer__small">
-        Фанатский проект в стиле Watch Dogs 2. Не связан с Ubisoft, narezy, Roblox Corporation, Google или Anthropic.
-        Кадры <code>wd2-*.jpg</code> — официальные скриншоты игры, права принадлежат Ubisoft;
+        Фанатский проект в киберпанк-эстетике. Не связан с Ubisoft, Google или другими компаниями.
+        Кадры <code>wd2-*.jpg</code> — официальные скриншоты Watch Dogs 2, права принадлежат Ubisoft;
         используются только как атмосферный фон. Код и интерфейс — оригинальные.
         Звуковые эффекты и музыка — фрагменты Watch Dogs 2, права принадлежат Ubisoft;
         музыка играет в фоне по кнопке звука, синтез Web Audio используется как fallback.
