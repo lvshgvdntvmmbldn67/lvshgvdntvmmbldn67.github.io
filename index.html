@@ -2355,8 +2355,8 @@
         Фанатский проект в стиле Watch Dogs 2. Не связан с Ubisoft, narezy, Roblox Corporation, Google или Anthropic.
         Кадры <code>wd2-*.jpg</code> — официальные скриншоты игры, права принадлежат Ubisoft;
         используются только как атмосферный фон. Код и интерфейс — оригинальные.
-        Звуковые эффекты — фрагменты Watch Dogs 2, права принадлежат Ubisoft;
-        синтез Web Audio используется как fallback, если файл не загрузился.
+        Звуковые эффекты и музыка — фрагменты Watch Dogs 2, права принадлежат Ubisoft;
+        музыка играет в фоне по кнопке звука, синтез Web Audio используется как fallback.
         Вдохновение — <a href="https://narezanyjr.github.io/" target="_blank" rel="noopener">narezanyjr.github.io</a>.
       </p>
     </div>
@@ -2404,6 +2404,10 @@
       var noiseBuffer = null;
       var ambience = null;
       var soundOn = false;
+      var activeSamples = [];
+      var bgMusic = null;
+      var bgMusicFade = null;
+      var musicDelay = null;
 
       function setSoundUi() {
         root.dataset.sound = soundOn ? "on" : "off";
@@ -2514,6 +2518,7 @@
 
         audio.preload = "auto";
         audio.volume = Math.min(1, Math.max(0, volume || 0.6));
+        activeSamples.push(audio);
         var timer = null;
 
         function cleanup() {
@@ -2521,6 +2526,8 @@
             window.clearTimeout(timer);
             timer = null;
           }
+          var index = activeSamples.indexOf(audio);
+          if (index !== -1) activeSamples.splice(index, 1);
           try {
             audio.pause();
             audio.removeAttribute("src");
@@ -2620,6 +2627,100 @@
         });
       }
 
+      function stopSamples() {
+        activeSamples.forEach(function (audio) {
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (e) {}
+        });
+        activeSamples = [];
+      }
+
+      function startMusic(delay) {
+        if (!soundOn) return;
+        if (!bgMusic) {
+          try {
+            bgMusic = new Audio("sounds/main-menu.mp3");
+          } catch (e) {
+            bgMusic = null;
+            return;
+          }
+          bgMusic.loop = true;
+          bgMusic.preload = "auto";
+          bgMusic.volume = 0;
+        }
+
+        try {
+          var promise = bgMusic.play();
+          if (promise && promise.catch) promise.catch(function () {});
+        } catch (e) {
+          return;
+        }
+
+        if (musicDelay) {
+          window.clearTimeout(musicDelay);
+          musicDelay = null;
+        }
+        if (bgMusicFade) {
+          window.clearInterval(bgMusicFade);
+          bgMusicFade = null;
+        }
+
+        function fadeIn() {
+          musicDelay = null;
+          if (!soundOn) return;
+          var startedAt = Date.now();
+          var startVolume = bgMusic.volume;
+          var targetVolume = 0.3;
+          bgMusicFade = window.setInterval(function () {
+            if (!soundOn) {
+              window.clearInterval(bgMusicFade);
+              bgMusicFade = null;
+              return;
+            }
+            var progress = (Date.now() - startedAt) / 1400;
+            if (progress >= 1) {
+              bgMusic.volume = targetVolume;
+              window.clearInterval(bgMusicFade);
+              bgMusicFade = null;
+            } else {
+              bgMusic.volume = startVolume + (targetVolume - startVolume) * progress;
+            }
+          }, 60);
+        }
+
+        if (delay) {
+          musicDelay = window.setTimeout(fadeIn, delay);
+        } else {
+          fadeIn();
+        }
+      }
+
+      function stopMusic() {
+        if (musicDelay) {
+          window.clearTimeout(musicDelay);
+          musicDelay = null;
+        }
+        if (!bgMusic) return;
+        if (bgMusicFade) {
+          window.clearInterval(bgMusicFade);
+          bgMusicFade = null;
+        }
+        var startedAt = Date.now();
+        var startVolume = bgMusic.volume;
+        bgMusicFade = window.setInterval(function () {
+          var progress = (Date.now() - startedAt) / 450;
+          if (progress >= 1) {
+            try { bgMusic.pause(); } catch (e) {}
+            window.clearInterval(bgMusicFade);
+            bgMusicFade = null;
+          } else {
+            bgMusic.volume = Math.max(0, startVolume * (1 - progress));
+          }
+        }, 40);
+      }
+
       function playSynthBoot() {
         playNoise({ dur: 0.26, gain: 0.018, filter: 700, filterTo: 2600 });
         playTone({ freq: 220, to: 440, dur: 0.16, type: "square", gain: 0.032, filter: 900 });
@@ -2680,11 +2781,14 @@
           if (soundOn) {
             playOff();
             soundOn = false;
+            stopSamples();
             stopAmbience();
+            stopMusic();
           } else {
             soundOn = true;
             startAmbience();
             playBoot();
+            startMusic(1800);
           }
           setSoundUi();
         });
@@ -2696,7 +2800,7 @@
         var control = target && target.closest ? target.closest("button, a") : null;
         if (!control) return;
         if (control.id === "soundBtn" || control.id === "signalBtn" || control.id === "copyBtn" || control.id === "themeBtn") return;
-        if (control.tagName === "A" && control.host && control.host !== window.location.host) {
+        if (control.tagName === "A") {
           playWarning();
           return;
         }
