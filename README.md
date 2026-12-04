@@ -2,8 +2,8 @@
 
 Сайт-хаб с маленькими проектами, экспериментами и интерактивным сигнальным терминалом.
 
-- Сайт: https://lvshgvdntvmmbldn67.github.io/
-- NOVA OS: https://github.com/lvshgvdntvmmbldn67/NOVA-OS
+- Сайт: https://svetafikus.github.io/
+- NOVA OS: https://github.com/svetafikus/NOVA-OS
 
 Один HTML-файл, ноль зависимостей, тёмная/светлая тема. Визуальный стиль вдохновлён киберпанк-интерфейсами Watch Dogs 2. Код и интерфейс оригинальные, без логотипов и UI-ассетов игры.
 
