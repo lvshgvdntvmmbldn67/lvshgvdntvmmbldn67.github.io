@@ -1671,6 +1671,29 @@
     .lab__pct { color: var(--red); }
     .lab__bar { background: rgba(37, 208, 255, 0.16); }
     .lab__bar i { background: linear-gradient(90deg, var(--red), var(--green)); box-shadow: 0 0 10px rgba(57, 255, 136, 0.5); }
+    @keyframes mobileDonePulse {
+      0% { box-shadow: 3px 3px 0 rgba(37, 208, 255, 0.25); transform: translateX(0); }
+      25% { box-shadow: 0 0 30px rgba(57, 255, 136, 0.95), 3px 3px 0 rgba(37, 208, 255, 0.4); transform: translateX(-2px); }
+      50% { box-shadow: 0 0 42px rgba(238, 191, 75, 0.95), 3px 3px 0 rgba(37, 208, 255, 0.4); transform: translateX(2px); }
+      75% { box-shadow: 0 0 30px rgba(57, 255, 136, 0.9), 3px 3px 0 rgba(37, 208, 255, 0.4); transform: translateX(-1px); }
+      100% { box-shadow: 3px 3px 0 rgba(37, 208, 255, 0.25); transform: translateX(0); }
+    }
+    .lab__item.is-done-anim {
+      animation: mobileDonePulse 0.65s ease-in-out 2;
+      border-color: var(--green) !important;
+    }
+    .lab__item.is-done-fade {
+      animation: mobileDoneFade 0.55s ease forwards;
+    }
+    @keyframes mobileDoneFade {
+      to { opacity: 0; transform: translateX(12px) scale(0.98); }
+    }
+    .mobile-celebration-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
     .lab__friend { color: var(--red); border-bottom-color: var(--green); font-family: var(--font-mono); }
     .lab__friend:hover { color: var(--green); border-bottom-color: var(--red); }
 
@@ -3068,28 +3091,94 @@
         var mobileItem = document.getElementById("novaMobileItem");
         if (!notesSection || !mobileItem || !("IntersectionObserver" in window)) return;
         var mobileDone = false;
+        function burstConfetti(anchor) {
+          if (!anchor || typeof anchor.getBoundingClientRect !== "function") return;
+          var rect = anchor.getBoundingClientRect();
+          var canvas = document.createElement("canvas");
+          canvas.className = "mobile-celebration-canvas";
+          canvas.width = Math.max(1, Math.round(rect.width));
+          canvas.height = Math.max(1, Math.round(rect.height));
+          canvas.style.position = "fixed";
+          canvas.style.left = rect.left + "px";
+          canvas.style.top = rect.top + "px";
+          canvas.style.width = rect.width + "px";
+          canvas.style.height = rect.height + "px";
+          canvas.style.zIndex = "9999";
+          document.body.appendChild(canvas);
+          var ctx = canvas.getContext("2d");
+          if (!ctx) { canvas.remove(); return; }
+          var colors = ["#39ff88", "#25d0ff", "#ff5252", "#eebf4b", "#f6eedf"];
+          var parts = [];
+          for (var i = 0; i < 48; i++) {
+            parts.push({
+              x: rect.width / 2,
+              y: rect.height / 2,
+              vx: (Math.random() - 0.5) * 9,
+              vy: (Math.random() - 1.1) * 9,
+              g: 0.22 + Math.random() * 0.08,
+              r: 2 + Math.random() * 3,
+              c: colors[Math.floor(Math.random() * colors.length)],
+              a: 1
+            });
+          }
+          var start = performance.now();
+          function frame(now) {
+            var dt = Math.min(32, now - start);
+            start = now;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            var alive = false;
+            parts.forEach(function (p) {
+              p.vy += p.g;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.a -= 0.018;
+              if (p.a <= 0) return;
+              alive = true;
+              ctx.globalAlpha = Math.max(0, p.a);
+              ctx.fillStyle = p.c;
+              ctx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+            });
+            ctx.globalAlpha = 1;
+            if (alive && (now - start < 2200)) {
+              requestAnimationFrame(frame);
+            } else {
+              canvas.remove();
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        function celebrateMobileDone() {
+          mobileItem.classList.add("is-done-anim");
+          var barFill = mobileItem.querySelector(".lab__bar i");
+          var pctLabel = mobileItem.querySelector(".lab__pct");
+          if (barFill) barFill.style.setProperty("--p", "100%");
+          if (pctLabel) pctLabel.textContent = "100%";
+          burstConfetti(mobileItem);
+          setTimeout(function () {
+            mobileItem.classList.remove("is-done-anim");
+            mobileItem.classList.add("is-done-fade");
+          }, 1400);
+          setTimeout(function () {
+            mobileItem.style.display = "none";
+          }, 2050);
+        }
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting || mobileDone) return;
             mobileDone = true;
             obs.disconnect();
-            var played = false;
             try {
               var a = new Audio("sounds/wd2-mission-complete.mp3");
               a.volume = 0.65;
               a.play().then(function () {
-                played = true;
-                a.addEventListener("ended", function () {
-                  mobileItem.style.display = "none";
-                }, { once: true });
-                setTimeout(function () { mobileItem.style.display = "none"; }, 5000);
+                celebrateMobileDone();
+                setTimeout(function () { mobileItem.style.display = "none"; }, 6000);
               }).catch(function () {
-                mobileItem.style.display = "none";
+                celebrateMobileDone();
               });
             } catch (e) {
-              mobileItem.style.display = "none";
+              celebrateMobileDone();
             }
-            if (!played) mobileItem.style.display = "none";
           });
         }, { threshold: 0.35 });
         obs.observe(notesSection);
