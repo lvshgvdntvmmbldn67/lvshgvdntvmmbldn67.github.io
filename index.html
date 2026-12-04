@@ -2685,12 +2685,7 @@
         if (!soundOn) return;
         stopMusic();
         window.setTimeout(function () {
-          if (root.dataset.theme === "light") {
-            playSample("sounds/wd1-iraq.mp3", 2.7, 0.62, null, true);
-            startMusic(3300);
-          } else {
-            startMusic(0);
-          }
+          startMusic(root.dataset.theme === "light" ? 3300 : 0);
         }, 520);
       }
 
