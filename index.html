@@ -2317,11 +2317,11 @@
 
       <div class="lab">
         <div class="lab__list">
-          <div class="lab__item reveal">
+          <div class="lab__item reveal" id="novaMobileItem">
             <span class="lab__icon" aria-hidden="true">📱</span>
-            <div class="lab__body"><b>NOVA OS Mobile</b><small>адаптация идей под телефон</small></div>
-            <span class="lab__pct">25%</span>
-            <div class="lab__bar" aria-hidden="true"><i style="--p: 25%"></i></div>
+            <div class="lab__body"><b>NOVA OS Mobile</b><small>готово для Android и iPhone — открывай в браузере или как веб-приложение</small></div>
+            <span class="lab__pct">100%</span>
+            <div class="lab__bar" aria-hidden="true"><i style="--p: 100%"></i></div>
           </div>
           <div class="lab__item reveal">
             <span class="lab__icon" aria-hidden="true">🌐</span>
@@ -2338,6 +2338,7 @@
         </div>
 
         <a class="lab__friend reveal" href="https://github.com/svetafikus/NOVA-OS" target="_blank" rel="noopener">исходники NOVA OS на GitHub ↗</a>
+        <a class="lab__friend reveal" href="https://github.com/svetafikus/NOVA-OS-Mobile" target="_blank" rel="noopener">репозиторий NOVA OS Mobile ↗</a>
       </div>
     </section>
 
@@ -3061,6 +3062,38 @@
           }
         });
       }
+
+      (function () {
+        var notesSection = document.getElementById("notes");
+        var mobileItem = document.getElementById("novaMobileItem");
+        if (!notesSection || !mobileItem || !("IntersectionObserver" in window)) return;
+        var mobileDone = false;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting || mobileDone) return;
+            mobileDone = true;
+            obs.disconnect();
+            var played = false;
+            try {
+              var a = new Audio("sounds/wd2-mission-complete.mp3");
+              a.volume = 0.65;
+              a.play().then(function () {
+                played = true;
+                a.addEventListener("ended", function () {
+                  mobileItem.style.display = "none";
+                }, { once: true });
+                setTimeout(function () { mobileItem.style.display = "none"; }, 5000);
+              }).catch(function () {
+                mobileItem.style.display = "none";
+              });
+            } catch (e) {
+              mobileItem.style.display = "none";
+            }
+            if (!played) mobileItem.style.display = "none";
+          });
+        }, { threshold: 0.35 });
+        obs.observe(notesSection);
+      })();
 
       document.addEventListener("keydown", function (event) {
         if (event.metaKey || event.ctrlKey || event.altKey) return;
