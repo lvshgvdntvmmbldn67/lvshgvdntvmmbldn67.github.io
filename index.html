@@ -2678,14 +2678,19 @@
       }
 
       function musicSrc() {
-        return root.dataset.theme === "light" ? "" : "sounds/main-menu.mp3";
+        return root.dataset.theme === "light" ? "sounds/wd1-vigilante.mp3" : "sounds/main-menu.mp3";
       }
 
       function restartMusicForTheme() {
         if (!soundOn) return;
         stopMusic();
         window.setTimeout(function () {
-          startMusic(0);
+          if (root.dataset.theme === "light") {
+            playSample("sounds/wd1-iraq.mp3", 2.7, 0.62, null, true);
+            startMusic(3300);
+          } else {
+            startMusic(0);
+          }
         }, 520);
       }
 
@@ -2879,7 +2884,7 @@
             soundOn = true;
             startAmbience();
             playBoot();
-            startMusic(1800);
+            startMusic(root.dataset.theme === "light" ? 8200 : 1800);
           }
           setSoundUi();
         });
